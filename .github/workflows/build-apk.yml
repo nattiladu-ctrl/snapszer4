@@ -1,45 +1,37 @@
-name
-:
-Build WebView APK
+name: Build WebView APK
 
-Copy path
+on:
+  workflow_dispatch:
 
-on
-:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-Copy path
-workflow_dispatch
-:
-null
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
-Copy path
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
-push
-:
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-Copy path
+      - name: Copy web files into Android assets
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp index.html android/app/src/main/assets/
 
-branches
-:
-1 elem
+      - name: Build Debug APK
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
 
-Copy path
-
-jobs
-:
-
-Copy path
-
-build
-:
-
-Copy path
-runs-on
-:
-ubuntu-latest
-
-Copy path
-
-steps
-:
-7 elem
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: game-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
