@@ -1,0 +1,45 @@
+name
+:
+Build WebView APK
+
+Copy path
+
+on
+:
+
+Copy path
+workflow_dispatch
+:
+null
+
+Copy path
+
+push
+:
+
+Copy path
+
+branches
+:
+1 elem
+
+Copy path
+
+jobs
+:
+
+Copy path
+
+build
+:
+
+Copy path
+runs-on
+:
+ubuntu-latest
+
+Copy path
+
+steps
+:
+7 elem
